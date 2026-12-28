@@ -10,6 +10,26 @@
 .hero{padding:34px 4% 36px 2%;gap:4%}.hero>svg{width:37%;color:var(--wine)}small,.meta{font:600 11px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:.17em;color:var(--gold)}small:before{content:'✦';margin-right:10px;font-size:16px}h1,h2,h3{font:normal 1em/1 Georgia,'Times New Roman',serif;margin:0;letter-spacing:-.045em}h1{font-size:clamp(66px,9vw,114px);margin:16px 0 25px;color:var(--wine)}em{font-weight:400}.intro{max-width:395px;font:21px/1.45 Georgia,serif;color:#55483e}.hero a{display:inline-block;background:var(--wine);color:#fffae9;padding:13px 23px;margin-top:6px;font:17px Georgia,serif}.hero a:hover{background:#50202b}.hero a span{padding-left:22px}
 .title{gap:20px;margin:18px 0 24px}.title:after{content:'';flex:1;border-top:1px solid var(--line)}h2{font-size:38px}.row{gap:22px;align-items:stretch}article{flex:1;min-width:0;border:1px solid var(--line);outline:1px solid #ffffff64;outline-offset:-6px;padding:30px;color:#fff8e6;background:linear-gradient(120deg,#652230,#451821);display:flex;flex-direction:column}article+article{background:linear-gradient(120deg,#234e49,#122f2e)}.meta{color:#ebce94}.meta svg{width:55px;height:55px}h3{font-size:clamp(29px,3.5vw,42px);margin-top:21px}article p{color:#f3e8d8;margin:13px 0 25px;max-width:365px}.status{margin-top:auto;border-top:1px solid #ffffff49;padding-top:16px;font:italic 17px Georgia,serif}.status:before{content:'◇';color:#e7c78c;margin-right:9px}#contact{margin:50px 0}.social a{flex:1;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.social svg{width:26px;height:26px;color:var(--wine)}.social span{flex:1;font:22px Georgia,serif}.social b{display:block;font:14px Arial,sans-serif;color:#68594c;margin-top:6px}footer{border-top:4px double var(--line);padding:22px 0 34px;font:16px Georgia,serif}
 @media(max-width:760px){.row{flex-direction:column;gap:14px}.hero{flex-direction:column-reverse;text-align:center;padding:24px 0}.hero>svg{width:min(64%,240px);margin-bottom:18px}h1{font-size:clamp(43px,12vw,72px);margin:12px 0}h1 br{display:none}.intro{font-size:18px;margin:14px auto}nav{font-size:16px}.seal{font-size:22px;width:38px;height:38px}h2{font-size:32px}.title{margin-bottom:15px}article{padding:24px}h3{font-size:33px;margin-top:12px}.meta svg{width:44px;height:44px}#contact{margin:32px 0}.social{gap:0}}
+
+@media (prefers-reduced-motion:no-preference){
+  .yacht{transform-origin:178px 309px;animation:swell 5.4s ease-in-out infinite}
+  .sea{animation:current 8s linear infinite}
+  .wake{animation:ripple 2.7s ease-in-out infinite alternate}
+  .pennant{animation:breeze 1.9s ease-in-out infinite}
+  @keyframes swell{
+    0%,100%{transform:translate(-1px,3px) rotate(-.5deg)}
+    25%{transform:translate(1px,0) rotate(1.45deg)}
+    50%{transform:translate(2px,-4px) rotate(.4deg)}
+    75%{transform:translate(0,0) rotate(-1.55deg)}
+  }
+  @keyframes current{to{transform:translateX(-72px)}}
+  @keyframes ripple{from{transform:translate(-7px,2px);opacity:.5}to{transform:translate(6px,-2px);opacity:1}}
+  @keyframes breeze{
+    0%,100%{d:path('M176 83C192 91 208 74 224 81L210 94L224 99C208 92 192 106 176 97Z')}
+    33%{d:path('M176 83C192 74 208 94 221 83L210 92L223 101C208 110 192 89 176 97Z')}
+    67%{d:path('M176 83C192 82 208 90 224 77L211 89L224 95C208 107 192 96 176 97Z')}
+  }
+}
 </style></head>
 <body id="top">
 <header><a class="seal" href="#top" aria-label="Yosef Taheri home">YT</a><nav><a href="#apps">My apps</a><a href="#contact">Connect</a><a href="https://github.com/iaamYosef">GitHub ↗</a></nav></header>
@@ -24,10 +44,10 @@
 <g clip-path="url(#window)"><g transform="translate(235 237)"><use href="#rays" transform="rotate(-160)"/><use href="#rays" transform="rotate(-140)"/><use href="#rays" transform="rotate(-120)"/><use href="#rays" transform="rotate(-100)"/><use href="#rays" transform="rotate(-80)"/><use href="#rays" transform="rotate(-60)"/><use href="#rays" transform="rotate(-40)"/><use href="#rays" transform="rotate(-20)"/><use href="#rays" transform="rotate(0)"/><use href="#rays" transform="rotate(20)"/><use href="#rays" transform="rotate(40)"/><use href="#rays" transform="rotate(60)"/><use href="#rays" transform="rotate(80)"/><use href="#rays" transform="rotate(100)"/><use href="#rays" transform="rotate(120)"/><use href="#rays" transform="rotate(140)"/></g>
 <circle cx="235" cy="237" r="49" fill="#c59a57" stroke="none"/>
 <path d="M20 250L64 231L88 240L118 222L215 271L281 244L305 248L350 213V302H20Z" fill="#faf5e9"/><path d="M20 250L64 231L88 240L118 222L215 271L281 244L305 248L350 213V302H20Z" fill="url(#hatch)"/>
-<path d="M20 281H350V370H20Z" fill="#f9f5ea"/><path d="M20 281H350V370H20Z" fill="url(#waves)"/>
-<path d="M176 291V82M60 283L290 292" stroke-width="3"/><path d="M176 83q25 10 48 -2l-14 13 14 5q-29 9 -48 -2Z" fill="currentColor"/>
+<path d="M20 281H350V370H20Z" fill="#f9f5ea"/><path class="sea" d="M20 281H430V370H20Z" fill="url(#waves)"/>
+<g class="yacht"><path d="M176 291V82M60 283L290 292" stroke-width="3"/><path class="pennant" d="M176 83q25 10 48 -2l-14 13 14 5q-29 9 -48 -2Z" fill="currentColor"/>
 <use href="#sail" fill="#fffaf0"/><path d="M163 146Q141 216 91 265Q129 255 163 262Z"/><path d="M184 110Q264 188 278 282Q230 251 184 271Z" fill="#fffaf0"/><path d="M190 126Q243 192 248 263L271 275Q256 197 190 126Z" fill="url(#hatch)"/>
-<path d="M73 287Q151 300 286 287L254 311Q180 321 103 311Z" fill="currentColor"/><path d="M91 295Q161 306 265 295" stroke="#f9f5ea"/><path d="M120 321h116m-85 8h40M68 159q13 -4 20 6q4 -13 18 -14m-8 -25q9 -2 14 5q4 -9 12 -9" stroke-width="2"/></g>
+<path d="M73 287Q151 300 286 287L254 311Q180 321 103 311Z" fill="currentColor"/><path d="M91 295Q161 306 265 295" stroke="#f9f5ea"/></g><path class="wake" d="M120 321h116m-85 8h40" stroke-width="2"/><path d="M68 159q13 -4 20 6q4 -13 18 -14m-8 -25q9 -2 14 5q4 -9 12 -9" stroke-width="2"/></g>
 <path d="M120 383H165M195 383H240" stroke="#ac864c"/><path d="M180 375L183 381L190 383L183 385L180 392L177 385L170 383L177 381Z" fill="#ac864c" stroke="none"/></svg></div>
 <section id="apps"><h2 class="title">My apps</h2><div class="row">
 <article><div class="meta">Language learning<svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M32 17Q19 7 5 10V49Q19 46 32 56Q45 46 59 49V10Q45 7 32 17V56M11 19Q19 18 26 23M11 26Q19 25 26 30M11 33Q19 32 26 37M39 23Q46 18 53 19M39 30Q46 25 53 26M39 37Q46 32 53 33"/></svg></div><h3>WordWise</h3><p>Review vocabulary with flashcards and see how your learning progresses over time.</p><div class="status">Android APK · Coming soon</div></article>
